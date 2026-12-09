@@ -63,7 +63,7 @@ export function ClientPage() {
         <div><dt className="text-xs text-slate-500">Final quotation</dt><dd className="font-semibold">{client.finalQuotation.number || '—'} · {formatINR(client.finalQuotation.amount)}</dd><FileLink value={client.finalQuotation.fileName}/></div>
         <div><dt className="text-xs text-slate-500">Tri-party agreement</dt><dd className="font-semibold">{client.agreement.number || 'Not signed yet'}</dd><FileLink value={client.agreement.fileName}/></div>
         <div><dt className="text-xs text-slate-500">Package</dt><dd className="font-semibold">{client.packageType || '—'}</dd></div>
-        <div><dt className="text-xs text-slate-500">Token (with Sales)</dt><dd className="font-semibold">{client.token.amount ? `${formatINR(client.token.amount)} · ${client.token.reference}` : '—'}</dd><dd className="text-[11px] text-slate-500">{client.token.paidAt ? formatDate(client.token.paidAt, false) : ''}</dd></div>
+        <div><dt className="text-xs text-slate-500">Token (with Sales)</dt><dd className="font-semibold">{client.token.amount ? [formatINR(client.token.amount), client.token.reference].filter(Boolean).join(' · ') : '—'}</dd><dd className="text-[11px] text-slate-500">{client.token.paidAt ? formatDate(client.token.paidAt, false) : ''}</dd></div>
       </dl>
     </Card>
 
@@ -100,7 +100,8 @@ export function ClientPage() {
       </div>)}</div>
     </Card>}
 
-    {client.reconciliation && <Reconciliation client={client} act={act}/>}
+    {/* Stage 12A comes after the customer accepts the house, which raises the final settlement. */}
+    {client.reconciliation && (client.reconciliation.done || client.schedule.some(line => line.key === 'settlement' && line.raisedAt)) && <Reconciliation client={client} act={act}/>}
     {client.reconciliation?.done && <NocPanel client={client} canSign={role === 'manager' || role === 'admin'} act={act}/>}
 
     <Card className="mt-5">

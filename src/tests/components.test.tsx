@@ -110,3 +110,13 @@ describe('Finance portal', () => {
     expect(calls.at(-1)).toMatchObject({ method: 'POST', path: '/finance/clients/KX-2025-000342/noc/' })
   })
 })
+
+describe('Finance portal, mid-construction', () => {
+  afterEach(() => vi.unstubAllGlobals())
+  it('keeps the reconciliation out of the way until the customer accepts the house', async () => {
+    fakeApi({ 'GET /finance/clients/KX-2025-000409/': () => ({ body: { ...ritika, reconciliation: { done: false, completedAt: '', completedBy: '', statement: '', notes: '', missing: ['The customer’s acceptance (Project Management stage 11)'] } } }) })
+    renderAt('/clients/KX-2025-000409')
+    expect(await screen.findByRole('heading', { name: 'Payment schedule' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /Final Financial Reconciliation/ })).not.toBeInTheDocument()
+  })
+})
