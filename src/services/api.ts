@@ -7,16 +7,6 @@ import type { ClientDetail, FinanceRole, FinanceState, PaymentInput, SessionUser
 
 export const API_URL = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || 'http://localhost:8000/api/v1'
 const TOKEN_KEY = 'kennix.finance.tokens.v1'
-/** The demo Finance sign-ins, offered on the login page only in local dev (`npm run dev`). A deployed
- *  build never shows them (nor contains the password) unless VITE_PREVIEW_LOGINS=true. */
-const SHOW_PREVIEW = import.meta.env.VITE_PREVIEW_LOGINS ? import.meta.env.VITE_PREVIEW_LOGINS === 'true' : import.meta.env.DEV
-export const PREVIEW_LOGINS = SHOW_PREVIEW ? {
-  password: 'Preview@123',
-  accounts: [
-    { key: 'rohini', name: 'Rohini Iyer', detail: 'Finance Manager', email: 'rohini.iyer@kennix.in' },
-    { key: 'aakash', name: 'Aakash Verma', detail: 'Finance Executive', email: 'aakash.verma@kennix.in' },
-  ],
-} : null
 
 interface Tokens { access: string; refresh: string }
 

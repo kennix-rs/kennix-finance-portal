@@ -21,7 +21,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { user } = session
   const title = session.memberships.find(item => item.department.code === 'finance')?.title || ROLE_LABEL[role]
   const nav = <>
-    <div className="brand"><div className="brand-mark"><img src="/kennix-mark.png" alt=""/></div><div><strong>KENNIX</strong><span>Finance</span></div></div>
+    <div className="brand brand-logo"><img src="/kennix-wordmark.png" alt="KENNIX" className="brand-wordmark"/><span>Finance</span></div>
     <nav className="side-nav" aria-label="Primary navigation">
       <div className="flex flex-col gap-1">
         <p className="nav-label">Finance</p>

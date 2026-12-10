@@ -13,11 +13,13 @@ function renderAt(path: string) {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('Finance portal', () => {
-  it('offers the preview Finance accounts in local dev and signs the Finance Manager in', async () => {
+  it('offers no preview accounts and signs the Finance Manager in', async () => {
     fakeApi({}, { signedIn: false })
     renderAt('/clients')
     expect(await screen.findByRole('heading', { name: 'Finance sign-in' })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /Rohini Iyer/ }))
+    expect(screen.queryByText(/Preview accounts|Rohini Iyer|Preview@123/)).not.toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText(/Work email/), { target: { value: 'rohini.iyer@kennix.in' } })
+    fireEvent.change(screen.getByLabelText(/^Password/), { target: { value: 'Preview@123' } })
     fireEvent.click(screen.getByRole('button', { name: /Sign in/ }))
     expect(await screen.findByRole('heading', { name: 'Clients' })).toBeInTheDocument()
     expect(await screen.findByText('Ritika Jain')).toBeInTheDocument()
