@@ -22,9 +22,8 @@ and statuses.
 
 ## Who signs in
 Finance Manager (`manager`), Finance Executive (any other Finance role) and the super admin. Preview
-accounts (`rohini.iyer@kennix.in`, `aakash.verma@kennix.in`, password `Preview@123`) are offered on
-the sign-in page only in local dev; a deployed build neither shows nor contains them unless
-`VITE_PREVIEW_LOGINS=true`.
+accounts (`rohini.iyer@kennix.in`, `aakash.verma@kennix.in`, password `Preview@123`) work on a local
+backend; the sign-in page doesn't list them, so type them in.
 
 ## Run
 ```bash

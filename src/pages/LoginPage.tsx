@@ -4,10 +4,10 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
-import { LoginLayout, PreviewAccounts } from '../components/LoginLayout'
+import { LoginLayout } from '../components/LoginLayout'
 import { Button, Field } from '../components/ui'
 import { useAuth } from '../contexts/AuthContext'
-import { ApiError, PREVIEW_LOGINS } from '../services/api'
+import { ApiError } from '../services/api'
 
 const schema = z.object({ email: z.email('Enter a valid KENNIX email'), password: z.string().min(1, 'Password is required') })
 type FormData = z.infer<typeof schema>
@@ -18,10 +18,9 @@ export function LoginPage() {
   const location = useLocation()
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
-  const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm<FormData>({
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormData>({
     resolver: zodResolver(schema), defaultValues: { email: '', password: '' },
   })
-  const preview = PREVIEW_LOGINS
   const from = (location.state as { from?: string } | null)?.from ?? '/'
   if (session) return <Navigate to={from} replace/>
   const submit = async (data: FormData) => {
@@ -40,9 +39,5 @@ export function LoginPage() {
       {error && <div role="alert" className="login-error">{error}</div>}
       <Button className="login-submit" disabled={isSubmitting}>{isSubmitting ? 'Signing in…' : <>Sign in <ArrowRight size={16}/></>}</Button>
     </form>
-    {preview && <PreviewAccounts label="Preview accounts" accounts={preview.accounts.map(account => ({
-      key: account.key, name: account.name, detail: account.detail,
-      choose: () => { setValue('email', account.email); setValue('password', preview.password); setError('') },
-    }))} hint={<>Password: <strong>{preview.password}</strong></>}/>}
   </LoginLayout>
 }
